@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.13)
 
-set(NAME pico-polar-array)
+set(NAME pico-neopixel-clock)
 
-# set(PICO_PLATFORM rp2350)
-# set(PICO_BOARD pico2_w)
+set(PICO_PLATFORM rp2350)
+set(PICO_BOARD pico2)
 
-set(PICO_PLATFORM rp2040)
-set(PICO_BOARD pico)
+# set(PICO_PLATFORM rp2040)
+# set(PICO_BOARD pico)
 
 # Set the default build type to Debug if not specified
 if(NOT CMAKE_BUILD_TYPE)

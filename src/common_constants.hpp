@@ -1,12 +1,11 @@
 #ifndef _COMMON_CONSTANTS_H_
 #define _COMMON_CONSTANTS_H_
 
-#ifndef IR_RX_GPIO_PIN
-#define IR_RX_GPIO_PIN 28
-#endif
 
-#define NEOPIXELS_PIN 15
-#define TOTAL_NEOPIXELS 241
+// TODO: RTC info
+
+#define NEOPIXELS_PIN 28
+#define TOTAL_NEOPIXELS 512
 
 #ifndef MAX_BRIGHTNESS
 #define MAX_BRIGHTNESS 128

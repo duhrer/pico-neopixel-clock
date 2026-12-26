@@ -1,0 +1,31 @@
+#ifndef _EFFECTS_INWARD_WORMHOLE_
+#define _EFFECTS_INWARD_WORMHOLE_
+
+#include <math.h>
+
+#include "../state.hpp"
+#include "../animation.hpp"
+#include "../drawing/draw_buffer.hpp"
+
+class InwardWormholeEffect : public Animation {
+    private:
+        int cycles = -1;
+    public:
+        bool animate(struct State *state) override {
+            cycles++;
+            if (cycles <= TOTAL_NEOPIXELS) {
+                draw(state);
+                return true;
+            }
+            else {
+                cycles = -1;
+                return false;
+            }
+        };
+
+        void draw(struct State *state)  override {
+            rotate_buffer_inwards(state);
+        };
+};
+
+#endif /* _EFFECTS_INWARD_WORMHOLE_ */

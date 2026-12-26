@@ -1,20 +1,17 @@
-# Pico Polar Array
+# Pico Neopixel Clock
 
-This repository contains code to drive a set of [WS2812 ring
-lights](https://nl.aliexpress.com/item/1005006533647337.html) using a
-microcontroller powered by a Raspberry Pi Pico or Pico 2. The behaviour of the
-lights is configured using an IR remote.
+This repository contains code to create a neopixel clock using a Raspberry Pi
+Pico (2) or compatible chip.  Also uses a real-time clock and battery for more
+accurate timing than the pico can manage on its own (and to preserve the current
+time on a reset).
+
 
 ## Hardware Requirements
 
 1. A microcontroller that uses a Pico or Pico 2 chip.
-2. A set of 241-pixel WS2812 ring lights.
-3. An IR receiver such as [this
-   one](https://www.tinytronics.nl/nl/communicatie-en-signalen/draadloos/infrarood/hx1838-ir-ontvanger-38khz).
-4. A compatible IR remote such as the "practial series ii" remote that comes
-   with inexpensive "party" bulbs.
+2. Two 8x32 pixel panels [like these](https://nl.aliexpress.com/item/1005003900118072.html)
+3. A DS3231 RTC module such as the one provided by [this Waveshare unit](https://www.tinytronics.nl/nl/sensoren/tijd/waveshare-precisie-rtc-module-ds3231-voor-raspberry-pi-pico).
 
-TODO: Details about wiring up the IR receiver and lights.
 
 ## Software Requirements
 
@@ -43,7 +40,6 @@ Once you've created binaries, flash them to a microcontroller by putting it in
 bootsel mode. For the initial flash, you will need to hold the bootsel button on
 the board and either reset or power cycle it.
 
-
 Once the microcontroller is in bootsel mode, it will show up as a USB drive.
 Copy the `.uf2` binary onto the drive, it will restart and load the binary.
 
@@ -53,14 +49,9 @@ the "reset" button, so for additional updates you have that option.
 
 ## Actually Using the Thing
 
-When you power on the unit, it will pause to give you time to reset it before
-powering on the lights. After this initial startup period, the startup animation
-will play, after which it will enter the default mode.  You then use an IR
-remote to configure everything else.
+TODO: Details on setting the time
 
-TODO: Picture of series ii remote and supported functions.
-
-TODO: Picture of other remote and supported functions.
+details on setting any modes
 
 ## License
 

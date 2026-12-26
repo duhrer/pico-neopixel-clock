@@ -1,5 +1,5 @@
-#ifndef _ANIMATIONS_SIMPLE_
-#define _ANIMATIONS_SIMPLE_
+#ifndef _ANIMATIONS_LIGHT_CHECK_
+#define _ANIMATIONS_LIGHT_CHECK_
 
 #include <cstdlib>
 
@@ -8,13 +8,15 @@
 #include "../animation.hpp"
 #include "../drawing/draw_buffer.hpp"
 
-class SimpleAnimation : public Animation {
+class LightCheckAnimation : public Animation {
     private:
         int pixel_index = -1;
     public:
+        LightCheckAnimation() : Animation(1, true) { }
+
         bool animate(struct State *state) override {
             pixel_index = pixel_index + 1;
-            if (pixel_index < 241) {
+            if (pixel_index < (TOTAL_NEOPIXELS/2)) {
                 draw(state);
                 return true;
             }
@@ -29,9 +31,9 @@ class SimpleAnimation : public Animation {
                 clear_buffer(state);
             }
 
-            // TODO: Add rainbow handling
-            state->colour_channel_buffer[TOTAL_NEOPIXELS-pixel_index] = state->mono_colour_channels;
+            state->colour_channel_buffer[pixel_index] = state->mono_colour_channels;
+            state->colour_channel_buffer[TOTAL_NEOPIXELS - pixel_index] = state->mono_colour_channels;
         };
 };
 
-#endif /* _ANIMATIONS_SIMPLE_ */
+#endif /* _ANIMATIONS_LIGHT_CHECK_ */

@@ -27,4 +27,22 @@ void clear_buffer(State* state) {
     fill_buffer(state, BLACK);
 }
 
+void rotate_buffer_inwards(struct State *state) {
+    ColourChannels zeroth_pixel_channels = state->colour_channel_buffer[0];
+    for (int index = 0; index < TOTAL_NEOPIXELS; index++) {
+        state->colour_channel_buffer[index] = state->colour_channel_buffer[index + 1];
+    }
+
+    state->colour_channel_buffer[TOTAL_NEOPIXELS] = zeroth_pixel_channels;
+};
+
+void rotate_buffer_outwards(struct State *state) {
+    ColourChannels last_pixel_channels = state->colour_channel_buffer[TOTAL_NEOPIXELS];
+    for (int index = TOTAL_NEOPIXELS; index > 0; index--) {
+        state->colour_channel_buffer[index] = state->colour_channel_buffer[index - 1];
+    }
+
+    state->colour_channel_buffer[0] = last_pixel_channels;
+}
+
 #endif /* _DRAW_BUFFER_H_ */
