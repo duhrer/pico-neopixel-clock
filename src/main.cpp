@@ -14,6 +14,8 @@
 #include "animations/cartesian_horizontal_rainbow.hpp"
 #include "animations/cartesian_horizontal_stripes.hpp"
 
+#include "animations/text_scrolling.hpp"
+
 #include "effects/inward_wormhole.hpp"
 #include "effects/outward_wormhole.hpp"
 #include "effects/horizontal_wipe.hpp"
@@ -51,15 +53,13 @@ int main() {
 
     setup();
 
+
+    // Animations
     CartesianHorizontalStripesAnimation cartesian_horizontal_stripes_animation = CartesianHorizontalStripesAnimation();
-
     CartesianBlendedColoursAnimation cartesian_blended_colours_animation = CartesianBlendedColoursAnimation();
-
     CartesianBlendedColoursAnimation blended_red_green_animation = CartesianBlendedColoursAnimation(RED, GREEN);
-
     CartesianHorizontalRainbowAnimation cartesian_horizontal_rainbow_animation = CartesianHorizontalRainbowAnimation();
-
-    AnimationPlayer player = AnimationPlayer();
+    TextScrollingAnimation text_scrolling_animation = TextScrollingAnimation();
 
     // Effects
     InwardWormholeEffect inward_wormhole_effect = InwardWormholeEffect();
@@ -70,6 +70,8 @@ int main() {
 
     // Pauses
     PauseAnimation half_second_pause = PauseAnimation(0.5);
+
+    AnimationPlayer player = AnimationPlayer();
 
     player.addAnimation(&vertical_wipe_effect);
     player.addAnimation(&half_second_pause);
@@ -95,6 +97,13 @@ int main() {
     player.addAnimation(&inward_wormhole_effect);
     player.addAnimation(&half_second_pause);
     player.addAnimation(&blended_red_green_animation);
+
+    player.addAnimation(&horizontal_wipe_effect);
+    player.addAnimation(&half_second_pause);
+    player.addAnimation(&mirrored_wormhole_effect);
+    player.addAnimation(&mirrored_wormhole_effect);
+    player.addAnimation(&half_second_pause);
+    player.addAnimation(&text_scrolling_animation);
 
     while (state.keep_running) {
         // TODO: text drawing library
