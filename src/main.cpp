@@ -10,21 +10,15 @@
 
 #include "animation.hpp"
 
-// Test animations
-// #include "animations/light_check.hpp"
-// #include "animations/cartesian_vertical_fill.hpp"
-// #include "animations/cartesian_horizontal_fill.hpp"
-
 #include "animations/cartesian_blended_colours.hpp"
 #include "animations/cartesian_horizontal_rainbow.hpp"
-// #include "animations/cartesian_vertical_rainbow.hpp"
 #include "animations/cartesian_horizontal_stripes.hpp"
-
 
 #include "effects/inward_wormhole.hpp"
 #include "effects/outward_wormhole.hpp"
 #include "effects/horizontal_wipe.hpp"
 #include "effects/vertical_wipe.hpp"
+#include "effects/mirrored_wormhole.hpp"
 
 #include "animations/pause.hpp"
 
@@ -57,11 +51,6 @@ int main() {
 
     setup();
 
-    // LightCheckAnimation light_check_animation = LightCheckAnimation();
-
-    // CartesianVerticalFillAnimation cartesian_vertical_fill_animation = CartesianVerticalFillAnimation();
-    // CartesianHorizontalFillAnimation cartesian_horizontal_fill_animation = CartesianHorizontalFillAnimation();
-
     CartesianHorizontalStripesAnimation cartesian_horizontal_stripes_animation = CartesianHorizontalStripesAnimation();
 
     CartesianBlendedColoursAnimation cartesian_blended_colours_animation = CartesianBlendedColoursAnimation();
@@ -69,7 +58,6 @@ int main() {
     CartesianBlendedColoursAnimation blended_red_green_animation = CartesianBlendedColoursAnimation(RED, GREEN);
 
     CartesianHorizontalRainbowAnimation cartesian_horizontal_rainbow_animation = CartesianHorizontalRainbowAnimation();
-    // CartesianVerticalRainbowAnimation cartesian_vertical_rainbow_animation = CartesianVerticalRainbowAnimation();
 
     AnimationPlayer player = AnimationPlayer();
 
@@ -78,18 +66,16 @@ int main() {
     OutwardWormholeEffect outward_wormhole_effect = OutwardWormholeEffect();
     HorizontalWipeEffect horizontal_wipe_effect = HorizontalWipeEffect();
     VerticalWipeEffect vertical_wipe_effect = VerticalWipeEffect();
+    MirroredWormholeEffect mirrored_wormhole_effect = MirroredWormholeEffect();
 
     // Pauses
     PauseAnimation half_second_pause = PauseAnimation(0.5);
 
     player.addAnimation(&vertical_wipe_effect);
     player.addAnimation(&half_second_pause);
-    player.addAnimation(&inward_wormhole_effect);
+    player.addAnimation(&mirrored_wormhole_effect);
     player.addAnimation(&half_second_pause);
     player.addAnimation(&cartesian_horizontal_rainbow_animation);
-
-    // player.addAnimation(&outward_wormhole_effect);
-    // player.addAnimation(&cartesian_vertical_rainbow_animation);
 
     player.addAnimation(&horizontal_wipe_effect);
     player.addAnimation(&half_second_pause);
@@ -110,14 +96,7 @@ int main() {
     player.addAnimation(&half_second_pause);
     player.addAnimation(&blended_red_green_animation);
 
-    // player.addAnimation(&cartesian_horizontal_fill_animation);
-    // player.addAnimation(&cartesian_vertical_fill_animation);
-    // player.addAnimation(&light_check_animation);
-
     while (state.keep_running) {
-
-        // TODO: drawing library for animated backgrounds
-
         // TODO: text drawing library
 
         // TODO: Read/set RTC
