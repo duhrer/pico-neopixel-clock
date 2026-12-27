@@ -56,8 +56,12 @@ int main() {
 
     // Animations
     CartesianHorizontalStripesAnimation cartesian_horizontal_stripes_animation = CartesianHorizontalStripesAnimation();
-    CartesianBlendedColoursAnimation cartesian_blended_colours_animation = CartesianBlendedColoursAnimation();
+ 
+    // Red and blue are the default
+    CartesianBlendedColoursAnimation blended_red_blue_animation = CartesianBlendedColoursAnimation();
     CartesianBlendedColoursAnimation blended_red_green_animation = CartesianBlendedColoursAnimation(RED, GREEN);
+    CartesianBlendedColoursAnimation blended_green_blue_animation = CartesianBlendedColoursAnimation(GREEN, BLUE);
+ 
     CartesianHorizontalRainbowAnimation cartesian_horizontal_rainbow_animation = CartesianHorizontalRainbowAnimation();
     TextScrollingAnimation text_scrolling_animation = TextScrollingAnimation();
 
@@ -83,7 +87,7 @@ int main() {
     player.addAnimation(&half_second_pause);
     player.addAnimation(&inward_wormhole_effect);
     player.addAnimation(&half_second_pause);
-    player.addAnimation(&cartesian_blended_colours_animation);
+    player.addAnimation(&blended_red_blue_animation);
 
     player.addAnimation(&vertical_wipe_effect);
     player.addAnimation(&half_second_pause);
@@ -104,6 +108,13 @@ int main() {
     player.addAnimation(&mirrored_wormhole_effect);
     player.addAnimation(&half_second_pause);
     player.addAnimation(&text_scrolling_animation);
+
+    player.addAnimation(&horizontal_wipe_effect);
+    player.addAnimation(&half_second_pause);
+    player.addAnimation(&inward_wormhole_effect);
+    player.addAnimation(&half_second_pause);
+    player.addAnimation(&blended_green_blue_animation);
+
 
     while (state.keep_running) {
         // TODO: text drawing library

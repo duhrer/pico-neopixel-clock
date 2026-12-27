@@ -24,8 +24,8 @@ class MirroredWormholeEffect : public Animation {
 
         void draw(struct State *state)  override {
             ColourChannels to_swap = state->colour_channel_buffer[cycles];
-            state->colour_channel_buffer[cycles] = state->colour_channel_buffer[512-cycles];
-            state->colour_channel_buffer[512-cycles] = to_swap;
+            state->colour_channel_buffer[cycles] = state->colour_channel_buffer[511-cycles];
+            state->colour_channel_buffer[511-cycles] = to_swap;
         };
 };
 
