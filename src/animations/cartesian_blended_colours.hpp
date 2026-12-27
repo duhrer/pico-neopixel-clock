@@ -11,7 +11,17 @@
 class CartesianBlendedColoursAnimation : public Animation {
     private:
         int column = -1;
+
+        ColourChannels colour1 = RED;
+        ColourChannels colour2 = BLUE;
     public:
+        CartesianBlendedColoursAnimation() {}
+
+        CartesianBlendedColoursAnimation(ColourChannels colour_channels1, ColourChannels colour_channels2) {
+            this->colour1 = colour_channels1;
+            this->colour2 = colour_channels2;
+        }
+
         bool animate(struct State *state) override {
             column++;
             if (column < 32) {
@@ -29,9 +39,13 @@ class CartesianBlendedColoursAnimation : public Animation {
                 clear_buffer(state);
             }
 
+            ColourChannels column_colour = scaleColourChannels(colour1, column*100 / 32);
+
             for (int row = 0; row < 16; row++) {
-                ColourChannels colour_channels = { (row * 16 ), 0, (column * 8 )};
-                draw_cartesian_pixel(state, column, row, colour_channels);
+                ColourChannels row_colour = scaleColourChannels(colour2, row*100/16);
+
+                ColourChannels mixed_colour = mixChannelColours(column_colour, row_colour, AVERAGE_COLOURS);
+                draw_cartesian_pixel(state, column, row, mixed_colour);
             }
         };
 };

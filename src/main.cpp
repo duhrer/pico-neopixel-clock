@@ -18,9 +18,15 @@
 #include "animations/cartesian_blended_colours.hpp"
 #include "animations/cartesian_horizontal_rainbow.hpp"
 // #include "animations/cartesian_vertical_rainbow.hpp"
+#include "animations/cartesian_horizontal_stripes.hpp"
+
 
 #include "effects/inward_wormhole.hpp"
 #include "effects/outward_wormhole.hpp"
+#include "effects/horizontal_wipe.hpp"
+#include "effects/vertical_wipe.hpp"
+
+#include "animations/pause.hpp"
 
 struct State state = {
     .keep_running = true,
@@ -56,7 +62,11 @@ int main() {
     // CartesianVerticalFillAnimation cartesian_vertical_fill_animation = CartesianVerticalFillAnimation();
     // CartesianHorizontalFillAnimation cartesian_horizontal_fill_animation = CartesianHorizontalFillAnimation();
 
+    CartesianHorizontalStripesAnimation cartesian_horizontal_stripes_animation = CartesianHorizontalStripesAnimation();
+
     CartesianBlendedColoursAnimation cartesian_blended_colours_animation = CartesianBlendedColoursAnimation();
+
+    CartesianBlendedColoursAnimation blended_red_green_animation = CartesianBlendedColoursAnimation(RED, GREEN);
 
     CartesianHorizontalRainbowAnimation cartesian_horizontal_rainbow_animation = CartesianHorizontalRainbowAnimation();
     // CartesianVerticalRainbowAnimation cartesian_vertical_rainbow_animation = CartesianVerticalRainbowAnimation();
@@ -66,15 +76,39 @@ int main() {
     // Effects
     InwardWormholeEffect inward_wormhole_effect = InwardWormholeEffect();
     OutwardWormholeEffect outward_wormhole_effect = OutwardWormholeEffect();
+    HorizontalWipeEffect horizontal_wipe_effect = HorizontalWipeEffect();
+    VerticalWipeEffect vertical_wipe_effect = VerticalWipeEffect();
 
+    // Pauses
+    PauseAnimation half_second_pause = PauseAnimation(0.5);
+
+    player.addAnimation(&vertical_wipe_effect);
+    player.addAnimation(&half_second_pause);
     player.addAnimation(&inward_wormhole_effect);
+    player.addAnimation(&half_second_pause);
     player.addAnimation(&cartesian_horizontal_rainbow_animation);
 
     // player.addAnimation(&outward_wormhole_effect);
     // player.addAnimation(&cartesian_vertical_rainbow_animation);
 
+    player.addAnimation(&horizontal_wipe_effect);
+    player.addAnimation(&half_second_pause);
     player.addAnimation(&inward_wormhole_effect);
+    player.addAnimation(&half_second_pause);
     player.addAnimation(&cartesian_blended_colours_animation);
+
+    player.addAnimation(&vertical_wipe_effect);
+    player.addAnimation(&half_second_pause);
+    player.addAnimation(&inward_wormhole_effect);
+    player.addAnimation(&half_second_pause);
+    player.addAnimation(&cartesian_horizontal_stripes_animation);
+
+
+    player.addAnimation(&horizontal_wipe_effect);
+    player.addAnimation(&half_second_pause);
+    player.addAnimation(&inward_wormhole_effect);
+    player.addAnimation(&half_second_pause);
+    player.addAnimation(&blended_red_green_animation);
 
     // player.addAnimation(&cartesian_horizontal_fill_animation);
     // player.addAnimation(&cartesian_vertical_fill_animation);

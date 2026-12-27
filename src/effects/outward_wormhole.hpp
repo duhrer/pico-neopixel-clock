@@ -11,9 +11,11 @@ class OutwardWormholeEffect : public Animation {
     private:
         int cycles = -1;
     public:
+        OutwardWormholeEffect(): Animation(3, false) {}
+
         bool animate(struct State *state) override {
             cycles++;
-            if (cycles <= TOTAL_NEOPIXELS) {
+            if (cycles <= TOTAL_NEOPIXELS/2) {
                 draw(state);
                 return true;
             }
