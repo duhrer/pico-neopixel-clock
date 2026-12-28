@@ -172,5 +172,10 @@ void fill_cartesian_row(State* state, uint8_t row, struct ColourChannels colour_
     fill_cartesian_row(state, row, colour_channels, REPLACE_COLOURS);
 }
 
+ColourChannels get_cartesian_pixel_colour(State* state, uint8_t row, uint8_t column) {
+    int pixel_index = pixel_index_lookup_table[row][column];
+    return state->colour_channel_buffer[pixel_index];
+}
+
 
 #endif /* _DRAW_CARTESIAN_H_ */

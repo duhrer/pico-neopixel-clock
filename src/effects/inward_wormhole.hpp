@@ -11,11 +11,13 @@ class InwardWormholeEffect : public Animation {
     private:
         int cycles = -1;
     public:
+        int steps = 2;
+
         InwardWormholeEffect() : Animation(3, false) {}
 
         bool animate(struct State *state) override {
             cycles++;
-            if (cycles <= TOTAL_NEOPIXELS/2) {
+            if (cycles < TOTAL_NEOPIXELS/steps) {
                 draw(state);
                 return true;
             }
@@ -26,7 +28,7 @@ class InwardWormholeEffect : public Animation {
         };
 
         void draw(struct State *state)  override {
-            rotate_buffer_inwards(state);
+            rotate_buffer_inwards(state, steps);
         };
 };
 

@@ -28,7 +28,7 @@ struct State state = {
     .keep_running = true,
     .is_lit = true,
     .max_brightness = 50,
-    .ms_between_ticks = 20, // Max 50 FPS
+    .ms_between_ticks = 5,
 
     .mono_colour_channels = { 0, 0, 255 },
 
@@ -64,13 +64,25 @@ int main() {
  
     CartesianHorizontalRainbowAnimation cartesian_horizontal_rainbow_animation = CartesianHorizontalRainbowAnimation();
     TextScrollingAnimation text_scrolling_animation = TextScrollingAnimation();
-
+    text_scrolling_animation.direction = SCROLL_UP;
+ 
     // Effects
     InwardWormholeEffect inward_wormhole_effect = InwardWormholeEffect();
     OutwardWormholeEffect outward_wormhole_effect = OutwardWormholeEffect();
     HorizontalWipeEffect horizontal_wipe_effect = HorizontalWipeEffect();
     VerticalWipeEffect vertical_wipe_effect = VerticalWipeEffect();
     MirroredWormholeEffect mirrored_wormhole_effect = MirroredWormholeEffect();
+
+    InwardWormholeEffect horizontal_wrap_effect = InwardWormholeEffect();
+    horizontal_wrap_effect.steps = 32;
+
+    InwardWormholeEffect trippy_wormhole_effect = InwardWormholeEffect();
+    trippy_wormhole_effect.steps = 8;
+    trippy_wormhole_effect.ticks_per_frame = 64;
+
+    InwardWormholeEffect slow_inward_wormhole_effect = InwardWormholeEffect();
+    slow_inward_wormhole_effect.ticks_per_frame = 9;
+    slow_inward_wormhole_effect.steps = 1;
 
     // Pauses
     PauseAnimation half_second_pause = PauseAnimation(0.5);
@@ -85,20 +97,19 @@ int main() {
 
     player.addAnimation(&horizontal_wipe_effect);
     player.addAnimation(&half_second_pause);
-    player.addAnimation(&inward_wormhole_effect);
+    player.addAnimation(&horizontal_wrap_effect);
     player.addAnimation(&half_second_pause);
     player.addAnimation(&blended_red_blue_animation);
 
     player.addAnimation(&vertical_wipe_effect);
     player.addAnimation(&half_second_pause);
-    player.addAnimation(&inward_wormhole_effect);
+    player.addAnimation(&slow_inward_wormhole_effect);
     player.addAnimation(&half_second_pause);
     player.addAnimation(&cartesian_horizontal_stripes_animation);
 
-
     player.addAnimation(&horizontal_wipe_effect);
     player.addAnimation(&half_second_pause);
-    player.addAnimation(&inward_wormhole_effect);
+    player.addAnimation(&trippy_wormhole_effect);
     player.addAnimation(&half_second_pause);
     player.addAnimation(&blended_red_green_animation);
 
@@ -117,17 +128,11 @@ int main() {
 
 
     while (state.keep_running) {
-        // TODO: text drawing library
-
-        // TODO: Read/set RTC
-
         if (state.is_lit) {
             // Update the current animation let it draw to the state's buffer.
             // If the player returns false, we're done.
 
             state.keep_running = player.process_tick(&state);
-
-            // TODO: Invert the colour values to display the time.
 
             draw_buffer(&state, &neopixels);            
         }
